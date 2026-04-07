@@ -23,13 +23,14 @@ class UserStatsAdapter extends TypeAdapter<UserStats> {
       burnoutScore: fields[3] as double,
       unlockedItems: (fields[4] as List?)?.cast<String>(),
       unlockedFurniture: (fields[8] as List?)?.cast<String>(),
+      activeFurniture: (fields[9] as List?)?.cast<String>(),
     );
   }
 
   @override
   void write(BinaryWriter writer, UserStats obj) {
     writer
-      ..writeByte(6)
+      ..writeByte(7)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -41,7 +42,9 @@ class UserStatsAdapter extends TypeAdapter<UserStats> {
       ..writeByte(4)
       ..write(obj.unlockedItems)
       ..writeByte(8)
-      ..write(obj.unlockedFurniture);
+      ..write(obj.unlockedFurniture)
+      ..writeByte(9)
+      ..write(obj.activeFurniture);
   }
 
   @override

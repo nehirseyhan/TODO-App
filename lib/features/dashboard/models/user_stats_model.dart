@@ -22,6 +22,9 @@ class UserStats extends HiveObject {
   @HiveField(8)
   List<String> unlockedFurniture;
 
+  @HiveField(9)
+  List<String> activeFurniture;
+
   UserStats({
     this.id = 0,
     this.coins = 0,
@@ -29,6 +32,8 @@ class UserStats extends HiveObject {
     this.burnoutScore = 0.0,
     List<String>? unlockedItems,
     List<String>? unlockedFurniture,
+    List<String>? activeFurniture,
   })  : unlockedItems = unlockedItems ?? <String>[],
-        unlockedFurniture = unlockedFurniture ?? <String>[];
+      unlockedFurniture = unlockedFurniture ?? <String>[],
+      activeFurniture = activeFurniture ?? (unlockedFurniture ?? <String>[]);
 }

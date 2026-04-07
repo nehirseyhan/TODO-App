@@ -5,6 +5,7 @@ class FurnitureItem {
     required this.id,
     required this.name,
     required this.price,
+    required this.assetPath,
     required this.leftPos,
     required this.topPos,
     required this.width,
@@ -15,6 +16,7 @@ class FurnitureItem {
   final String id;
   final String name;
   final int price;
+  final String assetPath;
   final double leftPos;
   final double topPos;
   final double width;

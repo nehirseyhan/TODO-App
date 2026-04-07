@@ -156,7 +156,34 @@ class DashboardRepository {
 
     stats.coins -= price;
     stats.unlockedFurniture = [...stats.unlockedFurniture, itemId];
+    if (!stats.activeFurniture.contains(itemId)) {
+      stats.activeFurniture = [...stats.activeFurniture, itemId];
+    }
     await _userStatsBox.put(0, stats);
     return true;
+  }
+
+  Future<void> setFurnitureActive({
+    required String itemId,
+    required bool isActive,
+  }) async {
+    final stats = await _ensureUserStats();
+    if (!stats.unlockedFurniture.contains(itemId)) {
+      return;
+    }
+
+    final isCurrentlyActive = stats.activeFurniture.contains(itemId);
+    if (isActive == isCurrentlyActive) {
+      return;
+    }
+
+    if (isActive) {
+      stats.activeFurniture = [...stats.activeFurniture, itemId];
+    } else {
+      stats.activeFurniture =
+          stats.activeFurniture.where((id) => id != itemId).toList();
+    }
+
+    await _userStatsBox.put(0, stats);
   }
 }
